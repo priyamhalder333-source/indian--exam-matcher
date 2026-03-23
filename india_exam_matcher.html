@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="description" content="Find the best Indian government exam — 150+ exams, all states, Class 10 to PhD. Free tool.">
+  <meta name="theme-color" content="#b45309">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Exam Matcher India">
+  <meta property="og:title" content="India Exam Matcher — Find Your Best Govt Exam">
+  <meta property="og:description" content="150+ govt exams ranked for YOUR profile. Any state. Class 10 to PhD. Free.">
+  <title>India Exam Matcher — Find Your Best Government Exam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fffdf7;--sur:#ffffff;--sur2:#fef9ed;--sur3:#fef3c7;
+  --bor:#e8dfc8;--bor2:#d4c49a;--tx:#1c1711;--mu:#7a6e5a;
+  --ac:#b45309;--ac2:#92400e;--gr:#15803d;--gr2:#dcfce7;
+  --rd:#b91c1c;--rd2:#fee2e2;--bl:#1d4ed8;--bl2:#dbeafe;
+  --pu:#7c3aed;--pu2:#ede9fe;--am:#d97706;--am2:#fef3c7;
+  --tl:#0369a1;--tl2:#e0f2fe;
+}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.5}
+h1,h2,h3{font-family:'Fraunces',serif}
+.app{max-width:820px;margin:0 auto;padding:16px}
+.hdr{text-align:center;padding:18px 0 22px;border-bottom:2px solid var(--bor);margin-bottom:20px}
+.hdr h1{font-size:26px;font-weight:900;letter-spacing:-.5px;margin-bottom:5px}
+.hdr h1 span{color:var(--ac)}
+.hdr p{font-size:12px;color:var(--mu)}
+.hdr-badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.hdr-badge{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:600;border:1.5px solid}
+.pw{background:var(--bor);border-radius:4px;height:5px;margin-bottom:18px;overflow:hidden}
+.pb{height:100%;border-radius:4px;background:var(--ac);transition:width .4s}
+.sc{font-size:11px;color:var(--mu);text-align:right;margin-bottom:6px;font-weight:500}
+.qcard{background:var(--sur);border:1.5px solid var(--bor);border-radius:14px;padding:18px;animation:fi .3s;box-shadow:0 2px 12px rgba(180,83,9,.06)}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ql{font-size:10px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.qt{font-size:15px;font-weight:700;margin-bottom:14px;line-height:1.4;font-family:'Fraunces',serif}
+.og{display:grid;gap:7px}
+.og.c2{grid-template-columns:1fr 1fr}
+.op{padding:10px 13px;border-radius:9px;border:1.5px solid var(--bor);cursor:pointer;font-size:12px;font-weight:500;background:var(--sur2);color:var(--tx);transition:all .15s;text-align:left;font-family:'DM Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+.op:hover,.op.s,.op.ms{border-color:var(--ac);background:var(--am2);color:var(--ac2);font-weight:600}
+.op.job-opt{background:#fff8f8;border-color:#fcd4d4}
+.op.job-opt:hover,.op.job-opt.s,.op.job-opt.ms{background:var(--rd2);border-color:var(--rd);color:var(--rd)}
+.op.sub-opt{background:#f0f9ff;border-color:#bae6fd}
+.op.sub-opt:hover,.op.sub-opt.s,.op.sub-opt.ms{background:var(--tl2);border-color:var(--tl);color:var(--tl)}
+.op.loc-opt{background:#f0fdf4;border-color:#bbf7d0}
+.op.loc-opt:hover,.op.loc-opt.s,.op.loc-opt.ms{background:var(--gr2);border-color:var(--gr);color:var(--gr)}
+.op.state-opt{background:#faf5ff;border-color:#ddd6fe}
+.op.state-opt:hover,.op.state-opt.s,.op.state-opt.ms{background:var(--pu2);border-color:var(--pu);color:var(--pu)}
+.nr{display:flex;gap:8px;margin-top:12px}
+.btn{padding:10px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .15s}
+.bp{background:var(--ac);color:#fff;flex:1}.bp:hover{background:var(--ac2)}
+.bg{background:var(--sur2);color:var(--mu);border:1.5px solid var(--bor)}.bg:hover{color:var(--tx)}
+.tab-bar{display:flex;gap:0;border-bottom:2px solid var(--bor);margin-bottom:18px;overflow-x:auto}
+.tab{padding:9px 14px;font-size:11px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;color:var(--mu);background:none;border-top:none;border-left:none;border-right:none;font-family:'DM Sans',sans-serif}
+.tab.active{border-bottom-color:var(--ac);color:var(--ac)}
+.rh{text-align:center;padding:14px 0 18px}
+.rh h2{font-size:22px;font-weight:900;margin-bottom:4px;font-family:'Fraunces',serif}
+.rh p{font-size:12px;color:var(--mu)}
+.ss{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+.sc2{background:var(--sur);border:1.5px solid var(--bor);border-radius:10px;padding:10px;text-align:center}
+.sn{font-size:20px;font-weight:800;font-family:'Fraunces',serif}
+.sl{font-size:10px;color:var(--mu);margin-top:2px}
+.fr{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.fb{padding:5px 11px;border-radius:20px;font-size:11px;border:1.5px solid var(--bor);cursor:pointer;background:var(--sur2);color:var(--mu);font-family:'DM Sans',sans-serif;font-weight:500}
+.fb.a{background:var(--ac);color:#fff;border-color:var(--ac)}
+.mc{background:var(--sur);border:1.5px solid var(--bor);border-radius:12px;margin-bottom:9px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.mc:hover{border-color:var(--bor2);box-shadow:0 3px 14px rgba(180,83,9,.1)}
+.mc.safety{border-left:4px solid var(--gr)}
+.mc.target{border-left:4px solid var(--rd)}
+.mh{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.mrk{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;font-family:'Fraunces',serif}
+.mi{flex:1;min-width:0}
+.mn{font-size:13px;font-weight:700;margin-bottom:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ms2{font-size:10px;color:var(--mu)}
+.msv{font-size:17px;font-weight:800;text-align:right;font-family:'Fraunces',serif}
+.msl{font-size:9px;color:var(--mu);text-align:right}
+.mb{display:none;padding:0 14px 13px;border-top:1.5px solid var(--bor)}
+.mb.open{display:block}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.dc{background:var(--sur2);border-radius:7px;padding:7px 9px;border:1px solid var(--bor)}
+.dl{font-size:9px;color:var(--mu);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.dv{font-size:12px;font-weight:600}
+.dc.comp-cell{background:var(--am2);border-color:var(--bor2)}
+.dc.comp-cell .dv{color:var(--ac2)}
+.etag{font-size:9px;font-weight:800;padding:2px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.04em;flex-shrink:0}
+.tag-safety{background:var(--gr2);color:#166534;border:1px solid #86efac}
+.tag-target{background:var(--rd2);color:#991b1b;border:1px solid #fca5a5}
+.tag-match{background:var(--bl2);color:#1e40af;border:1px solid #93c5fd}
+.sr{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.st{font-size:10px;padding:3px 7px;border-radius:5px;background:var(--sur2);border:1px solid var(--bor);color:var(--mu)}
+.st.m{background:var(--tl2);border-color:#7dd3fc;color:var(--tl)}
+.wnote{background:var(--gr2);border-radius:7px;padding:8px 10px;margin-top:7px;font-size:11px;color:#166534;line-height:1.5;border:1px solid #bbf7d0}
+.expert-note{background:var(--rd2);border:1px solid #fca5a5;border-radius:7px;padding:8px 10px;margin-top:7px;font-size:11px;color:var(--rd);line-height:1.5}
+.note-box{background:var(--am2);border:1.5px solid #fcd34d;border-radius:9px;padding:10px 13px;margin-bottom:14px;font-size:12px;color:var(--ac2);line-height:1.5}
+.cand-bar{margin-top:8px}
+.cand-label{font-size:10px;color:var(--mu);margin-bottom:4px;font-weight:600}
+.cand-track{background:var(--bor);border-radius:4px;height:7px;overflow:hidden}
+.cand-fill{height:100%;border-radius:4px}
+.strat-card{background:var(--sur);border:1.5px solid var(--bor);border-radius:12px;padding:15px;margin-bottom:12px}
+.strat-title{font-size:14px;font-weight:700;margin-bottom:10px;font-family:'Fraunces',serif;color:var(--ac2)}
+.overlap-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.overlap-cell{background:var(--am2);border-radius:8px;padding:9px 11px;border:1px solid #fcd34d}
+.overlap-cell h4{font-size:11px;font-weight:700;color:var(--ac2);margin-bottom:5px}
+.overlap-cell p{font-size:11px;color:var(--mu);line-height:1.5}
+.phase-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--bor)}
+.phase-row:last-child{border:none}
+.phase-num{width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Fraunces',serif}
+.phase-content h4{font-size:12px;font-weight:700;margin-bottom:2px}
+.phase-content p{font-size:11px;color:var(--mu);line-height:1.5}
+.sel-exam-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bor);font-size:12px}
+.sel-exam-row:last-child{border:none}
+.sel-check{width:18px;height:18px;border-radius:4px;border:2px solid var(--bor);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;transition:all .15s}
+.sel-check.checked{background:var(--ac);border-color:var(--ac);color:#fff}
+.rb{text-align:center;margin-top:16px}
+.rb button{background:none;border:1.5px solid var(--bor);padding:8px 20px;border-radius:20px;font-size:12px;cursor:pointer;color:var(--mu);font-family:'DM Sans',sans-serif}
+@media(max-width:480px){
+  .app{padding:10px}.hdr h1{font-size:20px}.qt{font-size:13px}
+  .og.c2{grid-template-columns:1fr}.ss{grid-template-columns:1fr 1fr}
+  .dg{grid-template-columns:1fr 1fr}.overlap-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <h1>India Exam <span>Matcher</span></h1>
+    <p>Answer 13 questions and get your personalised government exam list · 150+ exams · All states</p>
+    <div class="hdr-badges">
+      <span class="hdr-badge" style="background:#fef3c7;color:#92400e;border-color:#fcd34d">Class 10 to PhD</span>
+      <span class="hdr-badge" style="background:#dcfce7;color:#166534;border-color:#86efac">All 28 States</span>
+      <span class="hdr-badge" style="background:#dbeafe;color:#1e40af;border-color:#93c5fd">State + Central</span>
+      <span class="hdr-badge" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5">Free Forever</span>
+    </div>
+  </div>
+  <div id="qw">
+    <div class="sc" id="sc">Step 1 of 13</div>
+    <div class="pw"><div class="pb" id="pb" style="width:7%"></div></div>
+    <div id="qc"></div>
+  </div>
+  <div id="rw" style="display:none"></div>
+</div>
+<script>
+const Qs=[
+  {id:'state',text:'Which Indian state are you from?',type:'single',cls:'state-opt',opts:['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Delhi (NCT)','Jammu & Kashmir','Other / UT']},
+  {id:'edu',text:'Your highest qualification?',type:'single',opts:['Class 8 or below','Class 10 (Madhyamik/SSLC/Matric)','Class 12 (HS/Intermediate/PUC)','Diploma / ITI / Polytechnic','Graduation — BA/BSc/BCom/BCA/BBA','B.Tech / B.E. (Engineering)','LLB / BA LLB (Law)','MBBS / BDS / BAMS / BHMS','BPharm / Nursing / Paramedical','Post-graduation — MA/MSc/MCom/MBA','M.Tech / ME','LLM (Law Masters)','MD / MS (Medical Postgrad)','CA / CMA / CS (Professional)','PhD / Research Degree']},
+  {id:'stream',text:'Your main subject / specialisation?',type:'single',opts:['General (no specialisation)','Arts — History / Political Science / Sociology','Arts — Geography / Economics / Psychology','Commerce — Accounting / Finance / Business','Commerce — Banking / Insurance','Science — Biology / Zoology / Botany','Science — Chemistry / Biochemistry','Science — Physics / Maths / Statistics','Computer Science / IT / MCA / BCA','Engineering — Civil','Engineering — Mechanical','Engineering — Electrical / Electronics','Agriculture / Horticulture / Forestry / Fisheries','Veterinary Science / Animal Husbandry','Law / Jurisprudence','Medical — MBBS / Clinical','Nursing / Paramedical / Pharmacy','Education / B.Ed / Teaching']},
+  {id:'targetlevel',text:'Which type of govt jobs appeal to you? (select all)',type:'multi',opts:['Central govt admin (UPSC, SSC, MHA)','State govt — my home state PSC','Banking — public sector banks (IBPS, SBI)','Banking — RBI / NABARD / top tier','Railways (RRB)','Defence — Army / Navy / Airforce officer','Defence — Constable / soldier level','Central Armed Police (CRPF, BSF, CISF, ITBP)','Teaching — school level (TET, KVS, NVS)','Teaching — college / university (UGC, NET)','PSU — engineering (ONGC, BHEL, ISRO, DRDO)','PSU — non-engineering (Coal India, FCI)','Police — state','Judiciary / Law','Medical / Health services','Agriculture / Rural development','Insurance (LIC, NIA, UIIC)']},
+  {id:'age',text:'Your current age?',type:'single',opts:['Under 18','18–20','21–24','25–27','28–30','31–35','36–40','Above 40']},
+  {id:'difficulty',text:'Honest self-assessment of your preparation?',type:'single',opts:['Absolute beginner — just starting','Moderate — some preparation','Dedicated aspirant — serious study','I want the easiest possible exam','Extremely competitive — topper level']},
+  {id:'timing',text:'How soon do you need to get the job?',type:'single',opts:['Urgently — within 6 months','Within 1 year','Within 2 years','Within 3 years','Long game — 4+ years okay']},
+  {id:'salary',text:'Minimum monthly salary expectation?',type:'single',opts:['Any govt job — no minimum','Rs 20,000–30,000','Rs 30,000–50,000','Rs 50,000–80,000','Rs 80,000–1,20,000','Rs 1,20,000+ (top posts only)']},
+  {id:'location',text:'Preferred posting location?',type:'single',cls:'loc-opt',opts:['My home state only','Anywhere in India — fully flexible','North India preference','South India preference','East / Northeast India preference','Metro city only','Rural / district postings okay','International postings welcome']},
+  {id:'work',text:'What kind of work do you prefer? (select all)',type:'multi',cls:'job-opt',opts:['Field / outdoor inspection & enforcement','Office / administrative / desk','Teaching / training / mentoring','Technical / lab / research / scientific','Uniform service / law enforcement','Financial / accounts / audit / tax','Medical / clinical / patient care','Engineering / construction / infrastructure','IT / computer / data / software','Management / policy / strategy']},
+  {id:'subjects',text:'Your strongest subjects? (select all)',type:'multi',cls:'sub-opt',opts:['General Knowledge / Current Affairs','Maths / Quantitative Aptitude','English','Hindi','Bengali / regional language','Biology / Life Science','History / Polity / Civics','Geography / Environment','Computer / IT','Accounts / Economics / Finance','Physics / Chemistry','Agriculture / Horticulture','Law / Constitution / Legal','Engineering subjects','Medical / Clinical subjects','Education / Pedagogy / Child Development']},
+  {id:'competition',text:'How much competition can you handle?',type:'single',opts:['Very low — niche exam, few applicants','Low — limited candidates','Moderate — manageable competition','High — lakhs appear but I am ready','Extreme — UPSC level, I am committed']},
+  {id:'category',text:'Your reservation category?',type:'single',opts:['General / Unreserved','OBC','SC','ST','EWS','PwD (Differently Abled)','Ex-Servicemen / Dependant']},
+];
+
+const EDU_RANK={'Class 8 or below':1,'Class 10 (Madhyamik/SSLC/Matric)':2,'Class 12 (HS/Intermediate/PUC)':3,'Diploma / ITI / Polytechnic':3,'Graduation — BA/BSc/BCom/BCA/BBA':4,'B.Tech / B.E. (Engineering)':4,'LLB / BA LLB (Law)':4,'BPharm / Nursing / Paramedical':4,'MBBS / BDS / BAMS / BHMS':4,'Post-graduation — MA/MSc/MCom/MBA':5,'M.Tech / ME':5,'LLM (Law Masters)':5,'MD / MS (Medical Postgrad)':5,'CA / CMA / CS (Professional)':5,'PhD / Research Degree':6};
+
+const EXAMS=[
+{n:'SSC MTS',s:'SSC MTS',lv:'Central',cat:'Clerical',fr:'Annual',sal:'Rs 18,000–22,000',tm:'1 yr',df:1,subs:['GK','Maths','English','Reasoning'],edu:['Class 10 (Madhyamik/SSLC/Matric)'],comp:'Very Low',cand:'40–50 lakh',col:'#0891b2',why:'Easiest central exam, Class 10 eligible, annual',states:'ALL'},
+{n:'RRB Group D',s:'RRB Group D',lv:'Railways',cat:'Technical',fr:'Every 2–3 yrs',sal:'Rs 18,000–56,900',tm:'1–2 yrs',df:1,subs:['GK','Maths','Reasoning','General Science'],edu:['Class 10 (Madhyamik/SSLC/Matric)'],comp:'Low',cand:'1–1.5 crore',col:'#dc2626',why:'Class 10 eligible, railways benefits, massive vacancies',states:'ALL'},
+{n:'India Post GDS (Gramin Dak Sevak)',s:'India Post GDS',lv:'Central',cat:'Clerical',fr:'Annual',sal:'Rs 12,000–29,380',tm:'6 months',df:1,subs:['No written exam — Class 10 merit based'],edu:['Class 10 (Madhyamik/SSLC/Matric)'],comp:'Very Low',cand:'Merit based',col:'#0891b2',why:'NO written exam — fastest govt job, Class 10 marks only',states:'ALL'},
+{n:'SSC GD Constable (CRPF, BSF, CISF)',s:'SSC GD',lv:'Central',cat:'Uniform',fr:'Every 2 yrs',sal:'Rs 21,700–69,100',tm:'1–2 yrs',df:2,subs:['GK','Maths','English','Reasoning','Physical test'],edu:['Class 10 (Madhyamik/SSLC/Matric)'],comp:'Moderate',cand:'50–80 lakh',col:'#0891b2',why:'Huge vacancies, uniform job, Class 10 eligible',states:'ALL'},
+{n:'Army Agniveer',s:'Agniveer Army',lv:'Defence',cat:'Uniform',fr:'Annual',sal:'Rs 30,000–40,000',tm:'Within 1 yr',df:2,subs:['GK','Maths','English','Physical fitness'],edu:['Class 10 (Madhyamik/SSLC/Matric)'],comp:'Low',cand:'10–15 lakh',col:'#7c3aed',why:'Short service, lump sum on exit, early entry',states:'ALL'},
+{n:'Navy / Airforce Agniveer',s:'Agniveer Navy/AF',lv:'Defence',cat:'Uniform',fr:'Annual',sal:'Rs 30,000–40,000',tm:'Within 1 yr',df:2,subs:['Maths','Physics','English','Physical test'],edu:['Class 10 (Madhyamik/SSLC/Matric)'],comp:'Low',cand:'8–12 lakh',col:'#7c3aed',why:'Technical trades, navy/airforce',states:'ALL'},
+{n:'WBPSC Clerkship',s:'WBPSC Clerk',lv:'State',cat:'Clerical',fr:'Annual',sal:'Rs 22,000–45,000',tm:'1 yr',df:1,subs:['GK','Maths','Reasoning','Bengali'],edu:['Class 10 (Madhyamik/SSLC/Matric)'],comp:'Very Low',cand:'2–5 lakh',col:'#7c3aed',why:'Easiest WB exam, annual, very low competition',states:['West Bengal']},
+{n:'WB Excise Constable',s:'Excise Constable WB',lv:'State',cat:'Uniform',fr:'Every 2–3 yrs',sal:'Rs 22,000–40,000',tm:'1 yr',df:1,subs:['GK','Maths','Bengali','Physical test'],edu:['Class 10 (Madhyamik/SSLC/Matric)'],comp:'Low',cand:'3–6 lakh',col:'#7c3aed',why:'WB state, 3000+ vacancies, low competition',states:['West Bengal']},
+{n:'WBSSC Group D',s:'WBSSC Group D',lv:'State',cat:'Clerical',fr:'Annual',sal:'Rs 17,000–25,000',tm:'1 yr',df:1,subs:['GK','Bengali','Basic Maths'],edu:['Class 8 or below'],comp:'Very Low',cand:'1–3 lakh',col:'#7c3aed',why:'Class 8 eligible, easiest WB school exam',states:['West Bengal']},
+{n:'RRB ALP & Technician (Loco Pilot)',s:'RRB ALP',lv:'Railways',cat:'Technical',fr:'Every 2–3 yrs',sal:'Rs 19,900–49,200',tm:'1–2 yrs',df:2,subs:['Maths','Reasoning','GK','Technical trade'],edu:['Class 10 (Madhyamik/SSLC/Matric)'],comp:'Low',cand:'30–50 lakh',col:'#dc2626',why:'ITI eligible, loco pilot, railways perks',states:'ALL'},
+{n:'SSC CHSL (LDC, DEO, PA)',s:'SSC CHSL',lv:'Central',cat:'Clerical',fr:'Annual',sal:'Rs 19,900–63,200',tm:'1 yr',df:2,subs:['GK','Maths','English','Reasoning'],edu:['Class 12 (HS/Intermediate/PUC)'],comp:'Low',cand:'20–30 lakh',col:'#0891b2',why:'Annual, many central posts, class 12 eligible',states:'ALL'},
+{n:'NDA (Army/Navy/Airforce Officer)',s:'NDA',lv:'Defence',cat:'Uniform',fr:'Twice/yr',sal:'Rs 56,100–2,50,000',tm:'3–4 yrs',df:4,subs:['Maths','English','GK','Physics','Physical fitness'],edu:['Class 12 (HS/Intermediate/PUC)'],comp:'High',cand:'5–6 lakh',col:'#7c3aed',why:'Officer rank at 18+, most prestigious defence entry',states:'ALL'},
+{n:'SSC CPO Sub-Inspector',s:'SSC CPO SI',lv:'Central',cat:'Uniform',fr:'Annual',sal:'Rs 29,200–92,300',tm:'1–2 yrs',df:3,subs:['GK','Maths','English','Reasoning','Physical test'],edu:['Class 12 (HS/Intermediate/PUC)'],comp:'Moderate',cand:'15–20 lakh',col:'#0891b2',why:'Inspector rank uniform, annual, central police',states:'ALL'},
+{n:'RRB NTPC (Station Master, Goods Guard)',s:'RRB NTPC',lv:'Railways',cat:'Railway',fr:'Every 2–3 yrs',sal:'Rs 19,900–35,400',tm:'1–2 yrs',df:2,subs:['GK','Maths','Reasoning','English'],edu:['Class 12 (HS/Intermediate/PUC)'],comp:'Low',cand:'1.2–1.5 crore',col:'#dc2626',why:'Railways job security, class 12 eligible',states:'ALL'},
+{n:'WB Police Constable',s:'WB Police Constable',lv:'State',cat:'Uniform',fr:'Every 2–3 yrs',sal:'Rs 22,000–45,000',tm:'1–2 yrs',df:2,subs:['GK','Maths','Reasoning','Bengali','Physical test'],edu:['Class 12 (HS/Intermediate/PUC)'],comp:'Low',cand:'5–10 lakh',col:'#7c3aed',why:'WB state police, class 12 eligible',states:['West Bengal']},
+{n:'Indian Coast Guard Navik',s:'Coast Guard Navik',lv:'Defence',cat:'Uniform',fr:'Annual',sal:'Rs 21,700–69,100',tm:'1–2 yrs',df:3,subs:['Maths','Physics','English','GK'],edu:['Class 12 (HS/Intermediate/PUC)'],comp:'Moderate',cand:'2–4 lakh',col:'#7c3aed',why:'Sea service, good salary, annual',states:'ALL'},
+{n:'RRB JE (Junior Engineer) via Diploma',s:'RRB JE Diploma',lv:'Railways',cat:'Engineering',fr:'Every 2–3 yrs',sal:'Rs 35,400–1,12,400',tm:'1–2 yrs',df:3,subs:['Engineering branch','Maths','GK','Reasoning'],edu:['Diploma / ITI / Polytechnic'],comp:'Moderate',cand:'10–15 lakh',col:'#dc2626',why:'Diploma eligible, railway engineer post',states:'ALL'},
+{n:'SSC JE (Junior Engineer) via Diploma',s:'SSC JE Diploma',lv:'Central',cat:'Engineering',fr:'Annual',sal:'Rs 35,400–1,12,400',tm:'1–2 yrs',df:3,subs:['Engineering branch','Maths','Reasoning','GK'],edu:['Diploma / ITI / Polytechnic'],comp:'Moderate',cand:'5–8 lakh',col:'#0891b2',why:'Annual, central engineering, diploma eligible',states:'ALL'},
+{n:'WBPSC JE (Junior Engineer)',s:'WBPSC JE',lv:'State',cat:'Engineering',fr:'Annual',sal:'Rs 25,000–63,000',tm:'1 yr',df:2,subs:['Engineering branch','Maths'],edu:['Diploma / ITI / Polytechnic'],comp:'Low',cand:'1–3 lakh',col:'#7c3aed',why:'WB state, annual, low competition',states:['West Bengal']},
+{n:'UPSC Civil Services (IAS/IPS/IFS/IRS)',s:'UPSC CSE',lv:'Central',cat:'Admin',fr:'Annual',sal:'Rs 56,100–2,50,000',tm:'3–5 yrs',df:5,subs:['GK','History','Polity','Geography','English','Economics','Optional subject'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Extreme',cand:'10–13 lakh',col:'#1d4ed8',why:'Most prestigious job in India, all-India posting',states:'ALL'},
+{n:'SSC CGL (Income Tax Inspector, CBI, Auditor)',s:'SSC CGL',lv:'Central',cat:'Admin',fr:'Annual',sal:'Rs 25,500–1,51,100',tm:'1.5–2 yrs',df:3,subs:['GK','Maths','English','Reasoning'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'25–35 lakh',col:'#0891b2',why:'Annual, multiple central officer posts, good salary',states:'ALL'},
+{n:'IBPS PO (Bank Probationary Officer)',s:'IBPS PO',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 52,000–55,000',tm:'1 yr',df:3,subs:['Maths','English','Reasoning','GK','Computer'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'12–15 lakh',col:'#059669',why:'Annual, all nationalised banks, good career growth',states:'ALL'},
+{n:'IBPS Clerk',s:'IBPS Clerk',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 29,000–33,000',tm:'1 yr',df:2,subs:['Maths','English','Reasoning','GK'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'20–25 lakh',col:'#059669',why:'Annual, easy entry banking',states:'ALL'},
+{n:'SBI PO',s:'SBI PO',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 60,000–70,000',tm:'1 yr',df:4,subs:['Maths','English','Reasoning','GK','Computer','Essay'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'High',cand:'20–25 lakh',col:'#059669',why:'Most prestigious bank officer job',states:'ALL'},
+{n:'SBI Clerk',s:'SBI Clerk',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 33,000–40,000',tm:'1 yr',df:2,subs:['Maths','English','Reasoning','GK'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'15–20 lakh',col:'#059669',why:'Annual, SBI brand, stable career',states:'ALL'},
+{n:'IBPS RRB PO',s:'IBPS RRB PO',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 45,000–50,000',tm:'1 yr',df:3,subs:['Maths','Reasoning','GK','Hindi/Regional language'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'8–12 lakh',col:'#059669',why:'Annual, regional language helps, rural bank officer',states:'ALL'},
+{n:'IBPS RRB Clerk',s:'IBPS RRB Clerk',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 25,000–30,000',tm:'1 yr',df:2,subs:['Maths','Reasoning','Hindi/Bengali','GK'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'10–15 lakh',col:'#059669',why:'Annual, regional language helps',states:'ALL'},
+{n:'LIC ADO',s:'LIC ADO',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 45,000–55,000',tm:'1 yr',df:2,subs:['GK','Maths','English','Reasoning'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'5–8 lakh',col:'#059669',why:'Annual, insurance, low competition',states:'ALL'},
+{n:'LIC AAO',s:'LIC AAO',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 53,000–60,000',tm:'1 yr',df:3,subs:['GK','Maths','English','Reasoning','Insurance Markets'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'6–10 lakh',col:'#059669',why:'Annual, LIC officer, good salary',states:'ALL'},
+{n:'NIACL / UIIC Assistant & AO',s:'NIACL/UIIC',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 32,000–62,000',tm:'1 yr',df:2,subs:['GK','Maths','English','Reasoning'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'3–5 lakh',col:'#059669',why:'Insurance, annual, less competition than IBPS',states:'ALL'},
+{n:'WBCS (SDO, BDO, DSP, Revenue Inspector)',s:'WBCS',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,44,300',tm:'2.5–3.5 yrs',df:4,subs:['GK','History','Polity','Geography','English','Maths','Optional'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'High',cand:'2–4 lakh',col:'#7c3aed',why:'Annual WB, prestigious state officer posts',states:['West Bengal']},
+{n:'WBPSC Miscellaneous',s:'WBPSC Misc',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–63,000',tm:'1–2 yrs',df:3,subs:['GK','Maths','English','Bengali'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'3–6 lakh',col:'#7c3aed',why:'Annual WB, many group B/C posts',states:['West Bengal']},
+{n:'MVI Non-Technical (Motor Vehicle Inspector)',s:'MVI WB',lv:'State',cat:'Inspector',fr:'Every 1–2 yrs',sal:'Rs 40,900+',tm:'1 yr',df:2,subs:['GK','Maths','Reasoning','English','MV Act'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'1–2 lakh',col:'#7c3aed',why:'Inspector job, any graduate, low competition',states:['West Bengal']},
+{n:'Food Sub-Inspector (FSO)',s:'Food SI WB',lv:'State',cat:'Inspector',fr:'Every 2 yrs',sal:'Rs 27,000+',tm:'1–2 yrs',df:2,subs:['GK','Biology','Food Safety Act','Maths'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'1–2 lakh',col:'#7c3aed',why:'Biology advantage, inspector job, low competition',states:['West Bengal']},
+{n:'WB Upper Primary TET',s:'WB TET UP',lv:'State',cat:'Teaching',fr:'Annual',sal:'Rs 32,000–80,000',tm:'1 yr',df:2,subs:['Subject knowledge','Child Development','Bengali','English'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'4–8 lakh',col:'#d97706',why:'Annual WB, lifetime certificate, stable teaching',states:['West Bengal']},
+{n:'WB Primary TET',s:'WB TET Primary',lv:'State',cat:'Teaching',fr:'Annual',sal:'Rs 28,000–55,000',tm:'1 yr',df:2,subs:['Child Development','Bengali','English','Maths'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'5–10 lakh',col:'#d97706',why:'Annual WB, easiest TET, primary school teacher',states:['West Bengal']},
+{n:'CTET (Central Teacher)',s:'CTET',lv:'Central',cat:'Teaching',fr:'Twice/yr',sal:'Rs 35,400–1,12,400',tm:'1–2 yrs',df:2,subs:['Child Development','English','Hindi','Subject knowledge'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'30–35 lakh',col:'#d97706',why:'Twice yearly, central school teacher, lifetime certificate',states:'ALL'},
+{n:'KVS TGT / PGT',s:'KVS Teacher',lv:'Central',cat:'Teaching',fr:'Annual',sal:'Rs 47,600–1,51,100',tm:'1–2 yrs',df:3,subs:['Subject knowledge','Child Development','English'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'5–8 lakh',col:'#d97706',why:'Central school, good salary, annual',states:'ALL'},
+{n:'NVS TGT / PGT',s:'NVS',lv:'Central',cat:'Teaching',fr:'Annual',sal:'Rs 44,900–1,42,400',tm:'1–2 yrs',df:3,subs:['Subject knowledge','Pedagogy','English'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'4–7 lakh',col:'#d97706',why:'Central school, residential campus',states:'ALL'},
+{n:'Sub Inspector of Schools WB',s:'SI of Schools WB',lv:'State',cat:'Inspector',fr:'Rare (5–7 yrs)',sal:'Rs 40,000–1,05,000',tm:'2–3 yrs',df:2,subs:['Education theory','GK','Arithmetic'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Very Low',cand:'50,000–1 lakh',col:'#7c3aed',why:'Very low competition, B.Ed needed',states:['West Bengal']},
+{n:'WBSSC Group C Clerk',s:'WBSSC Clerk',lv:'State',cat:'Clerical',fr:'Annual',sal:'Rs 22,000–45,000',tm:'1 yr',df:1,subs:['GK','Reasoning','English','Arithmetic'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Very Low',cand:'2–4 lakh',col:'#7c3aed',why:'8000+ vacancies, easiest WB school exam',states:['West Bengal']},
+{n:'WBMSC LDC (Municipal Service)',s:'WBMSC LDC',lv:'State',cat:'Clerical',fr:'Irregular',sal:'Rs 22,000–56,000',tm:'1 yr',df:1,subs:['GK','Maths','Reasoning'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Very Low',cand:'50,000–1 lakh',col:'#7c3aed',why:'Hidden exam, municipality job',states:['West Bengal']},
+{n:'WB Police SI',s:'WB Police SI',lv:'State',cat:'Uniform',fr:'Every 2–3 yrs',sal:'Rs 29,200–62,800',tm:'1–2 yrs',df:3,subs:['GK','Maths','Reasoning','Bengali','English','Physical test'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'3–6 lakh',col:'#7c3aed',why:'WB police officer rank',states:['West Bengal']},
+{n:'CDS (Combined Defence Services)',s:'CDS',lv:'Defence',cat:'Uniform',fr:'Twice/yr',sal:'Rs 56,100–2,50,000',tm:'2–3 yrs',df:4,subs:['GK','English','Maths','Physical fitness'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'High',cand:'4–6 lakh',col:'#7c3aed',why:'Defence officer, twice yearly',states:'ALL'},
+{n:'UPSC CAPF (Assistant Commandant)',s:'UPSC CAPF',lv:'Central',cat:'Uniform',fr:'Annual',sal:'Rs 56,100–1,77,500',tm:'2–3 yrs',df:4,subs:['GK','English','History','Polity','Physical test'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'High',cand:'3–5 lakh',col:'#1d4ed8',why:'CRPF/BSF officer, annual, grade A gazetted',states:'ALL'},
+{n:'FCI (Food Corporation of India)',s:'FCI',lv:'Central',cat:'Admin',fr:'Every 2–3 yrs',sal:'Rs 19,900–92,300',tm:'1–2 yrs',df:2,subs:['GK','Maths','Reasoning','English'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'5–8 lakh',col:'#0891b2',why:'Central food corporation, good salary',states:'ALL'},
+{n:'ESIC UDC / MTS',s:'ESIC',lv:'Central',cat:'Clerical',fr:'Annual',sal:'Rs 25,500–81,100',tm:'1 yr',df:2,subs:['GK','Maths','Reasoning','English'],edu:['Class 12 (HS/Intermediate/PUC)'],comp:'Low',cand:'4–6 lakh',col:'#0891b2',why:'Annual, central health ministry, easy exam',states:'ALL'},
+{n:'Inspector of Fisheries WB',s:'Fisheries Inspector WB',lv:'State',cat:'Inspector',fr:'Irregular',sal:'Rs 35,000–90,000',tm:'2–3 yrs',df:2,subs:['Biology','Fisheries Science','Aquaculture','GK'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Very Low',cand:'20,000–50,000',col:'#7c3aed',why:'Biology/Zoology huge advantage, very low competition',states:['West Bengal']},
+{n:'Lab Assistant Forensic Lab WB',s:'Lab Asst FSL WB',lv:'State',cat:'Technical',fr:'Irregular',sal:'Rs 25,000–50,000',tm:'1–2 yrs',df:2,subs:['Biology','Chemistry','Physics','GK'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Very Low',cand:'30,000–80,000',col:'#7c3aed',why:'Science grad, lab work, very low competition',states:['West Bengal']},
+{n:'WBPSC Audit & Accounts Service',s:'WBPSC Audit',lv:'State',cat:'Finance',fr:'Annual',sal:'Rs 39,000–1,05,000',tm:'1–2 yrs',df:3,subs:['Accounts','Finance','GK','Maths','Economics'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'1–2 lakh',col:'#7c3aed',why:'Annual WB, finance post, low competition',states:['West Bengal']},
+{n:'WBHRB Health Dept',s:'WBHRB',lv:'State',cat:'Medical',fr:'Annual',sal:'Rs 25,000–60,000',tm:'1 yr',df:2,subs:['GK','Biology','Health Science'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'1–3 lakh',col:'#7c3aed',why:'WB health dept, science grad, annual',states:['West Bengal']},
+{n:'IBPS AFO (Agriculture Field Officer)',s:'IBPS AFO',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 36,000–64,000',tm:'1 yr',df:3,subs:['Agriculture Science','GK','English','Reasoning'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'2–4 lakh',col:'#059669',why:'Agriculture/Fisheries grad advantage, annual',states:'ALL'},
+{n:'NABARD Development Assistant',s:'NABARD Dev Asst',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 35,000–45,000',tm:'1 yr',df:2,subs:['GK','Maths','Reasoning','English'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'2–4 lakh',col:'#059669',why:'Annual, agricultural bank, stable',states:'ALL'},
+{n:'IB ACIO (Intelligence Bureau)',s:'IB ACIO',lv:'Central',cat:'Admin',fr:'Irregular',sal:'Rs 44,900–1,42,400',tm:'2 yrs',df:3,subs:['GK','English','Maths','Reasoning','Essay'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'10–15 lakh',col:'#0891b2',why:'Intelligence bureau, central, prestigious',states:'ALL'},
+{n:'AFCAT (Air Force Officer)',s:'AFCAT',lv:'Defence',cat:'Uniform',fr:'Twice/yr',sal:'Rs 56,100–2,50,000',tm:'2–3 yrs',df:4,subs:['GK','English','Numerical Ability','Military Aptitude'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'High',cand:'3–5 lakh',col:'#7c3aed',why:'Airforce officer, graduation eligible',states:'ALL'},
+{n:'UPSC EPFO (Enforcement Officer)',s:'UPSC EPFO',lv:'Central',cat:'Finance',fr:'Annual',sal:'Rs 56,100–1,77,500',tm:'2 yrs',df:4,subs:['Labour law','Accounting','GK','English'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'High',cand:'3–5 lakh',col:'#1d4ed8',why:'Labour/PF officer, annual UPSC, prestigious',states:'ALL'},
+{n:'BPSC (Bihar PSC)',s:'BPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,44,300',tm:'2–3 yrs',df:4,subs:['GK','History','Polity','Geography','Hindi','Optional'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'High',cand:'5–8 lakh',col:'#d97706',why:'Bihar state officer posts, annual',states:['Bihar']},
+{n:'UPPCS (UP PSC)',s:'UPPCS',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,44,300',tm:'2–3 yrs',df:4,subs:['GK','History','Polity','Geography','Hindi','Optional'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'High',cand:'5–10 lakh',col:'#d97706',why:'UP state officer posts, annual',states:['Uttar Pradesh']},
+{n:'MPSC (Maharashtra PSC)',s:'MPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,44,300',tm:'2–3 yrs',df:4,subs:['GK','History','Polity','Geography','Marathi','Optional'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'High',cand:'3–6 lakh',col:'#d97706',why:'Maharashtra state officer posts',states:['Maharashtra']},
+{n:'TNPSC (Tamil Nadu PSC)',s:'TNPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'1–2 yrs',df:3,subs:['GK','History','Polity','Tamil','Maths'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'5–8 lakh',col:'#d97706',why:'TN state posts, Tamil medium available',states:['Tamil Nadu']},
+{n:'KPSC (Karnataka PSC)',s:'KPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:3,subs:['GK','History','Polity','Kannada','Maths'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'2–5 lakh',col:'#d97706',why:'Karnataka state posts, Kannada medium',states:['Karnataka']},
+{n:'MPPSC (Madhya Pradesh PSC)',s:'MPPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:3,subs:['GK','History','Polity','Hindi','Optional'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'3–5 lakh',col:'#d97706',why:'MP state posts, Hindi medium',states:['Madhya Pradesh']},
+{n:'RPSC (Rajasthan PSC)',s:'RPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:3,subs:['GK','History','Polity','Hindi','Rajasthan GK'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'4–6 lakh',col:'#d97706',why:'Rajasthan state posts, annual',states:['Rajasthan']},
+{n:'GPSC (Gujarat PSC)',s:'GPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:3,subs:['GK','History','Polity','Gujarati','Maths'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'2–4 lakh',col:'#d97706',why:'Gujarat state posts, Gujarati medium',states:['Gujarat']},
+{n:'APPSC (Andhra Pradesh PSC)',s:'APPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:3,subs:['GK','History','Polity','Telugu','Optional'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'3–5 lakh',col:'#d97706',why:'AP state posts, Telugu medium',states:['Andhra Pradesh']},
+{n:'TSPSC (Telangana PSC)',s:'TSPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:3,subs:['GK','History','Polity','Telugu','Optional'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'2–4 lakh',col:'#d97706',why:'Telangana state posts',states:['Telangana']},
+{n:'Kerala PSC (Various posts)',s:'Kerala PSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'1–2 yrs',df:2,subs:['GK','History','Polity','Malayalam','Maths'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'2–4 lakh',col:'#d97706',why:'Kerala state posts, many categories, annual',states:['Kerala']},
+{n:'OPSC (Odisha PSC)',s:'OPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:3,subs:['GK','History','Polity','Odia','Optional'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'2–4 lakh',col:'#d97706',why:'Odisha state posts',states:['Odisha']},
+{n:'JPSC (Jharkhand PSC)',s:'JPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:3,subs:['GK','History','Polity','Hindi','Jharkhand GK'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'1–3 lakh',col:'#d97706',why:'Jharkhand state posts',states:['Jharkhand']},
+{n:'APSC (Assam PSC)',s:'APSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:3,subs:['GK','History','Polity','Assamese','Optional'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'1–2 lakh',col:'#d97706',why:'Assam state posts, lower competition',states:['Assam']},
+{n:'HPPSC (Himachal Pradesh PSC)',s:'HPPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:2,subs:['GK','History','Polity','Hindi','HP GK'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'50,000–1 lakh',col:'#d97706',why:'Very low competition, hill state',states:['Himachal Pradesh']},
+{n:'CGPSC (Chhattisgarh PSC)',s:'CGPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:3,subs:['GK','History','Polity','Hindi','CG GK'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Low',cand:'1–2 lakh',col:'#d97706',why:'CG state posts, smaller competition pool',states:['Chhattisgarh']},
+{n:'PPSC (Punjab PSC)',s:'PPSC',lv:'State',cat:'Admin',fr:'Annual',sal:'Rs 25,000–1,00,000',tm:'2–3 yrs',df:3,subs:['GK','History','Polity','Punjabi','Optional'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'1–3 lakh',col:'#d97706',why:'Punjab state posts',states:['Punjab']},
+{n:'UPSC IES (Engineering Services)',s:'UPSC IES',lv:'Central',cat:'Engineering',fr:'Annual',sal:'Rs 56,100–1,77,500',tm:'2–3 yrs',df:5,subs:['Engineering branch','GK','English'],edu:['B.Tech / B.E. (Engineering)'],comp:'Extreme',cand:'2–3 lakh',col:'#1d4ed8',why:'Most prestigious engineering govt job',states:'ALL'},
+{n:'GATE to PSU (ONGC, BHEL, NTPC, GAIL)',s:'GATE/PSU',lv:'PSU',cat:'Engineering',fr:'Annual',sal:'Rs 50,000–2,00,000',tm:'1–2 yrs',df:4,subs:['Engineering branch core','Maths','GK'],edu:['B.Tech / B.E. (Engineering)'],comp:'High',cand:'8–12 lakh',col:'#0891b2',why:'Top PSUs all use GATE score, annual',states:'ALL'},
+{n:'DRDO Scientist B',s:'DRDO',lv:'PSU',cat:'Technical',fr:'Annual',sal:'Rs 56,100–1,77,500',tm:'2 yrs',df:4,subs:['Engineering/Science subject','GK','Maths'],edu:['B.Tech / B.E. (Engineering)'],comp:'High',cand:'2–4 lakh',col:'#0891b2',why:'Defence research, prestigious',states:'ALL'},
+{n:'ISRO Scientist / Engineer SC',s:'ISRO',lv:'PSU',cat:'Technical',fr:'Annual',sal:'Rs 56,100–1,77,500',tm:'2 yrs',df:5,subs:['Engineering branch','Physics','Maths'],edu:['B.Tech / B.E. (Engineering)'],comp:'Extreme',cand:'50,000–1 lakh',col:'#0891b2',why:'Space research dream job',states:'ALL'},
+{n:'WBPSC AE (Assistant Engineer)',s:'WBPSC AE',lv:'State',cat:'Engineering',fr:'Annual',sal:'Rs 39,000–1,05,000',tm:'1–2 yrs',df:3,subs:['Engineering branch','GK','Maths'],edu:['B.Tech / B.E. (Engineering)'],comp:'Low',cand:'50,000–1 lakh',col:'#7c3aed',why:'WB state engineer, annual, low competition',states:['West Bengal']},
+{n:'RRB JE (Railway Junior Engineer)',s:'RRB JE',lv:'Railways',cat:'Engineering',fr:'Every 2–3 yrs',sal:'Rs 35,400–1,12,400',tm:'1–2 yrs',df:3,subs:['Engineering branch','Maths','GK','Reasoning'],edu:['B.Tech / B.E. (Engineering)'],comp:'Moderate',cand:'10–15 lakh',col:'#dc2626',why:'Railways engineering, good job security',states:'ALL'},
+{n:'IBPS IT SO (Specialist Officer)',s:'IBPS IT SO',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 36,000–63,840',tm:'1 yr',df:3,subs:['Computer Science / IT','Reasoning','English','GK'],edu:['B.Tech / B.E. (Engineering)'],comp:'Low',cand:'1–2 lakh',col:'#059669',why:'IT engineering in bank, annual, low competition',states:'ALL'},
+{n:'WB Judicial Service (Civil Judge)',s:'WB Civil Judge',lv:'State',cat:'Judiciary',fr:'Annual',sal:'Rs 77,840–2,08,700',tm:'2–3 yrs',df:4,subs:['Civil law','Criminal law','Evidence','Procedure code'],edu:['LLB / BA LLB (Law)'],comp:'High',cand:'30,000–60,000',col:'#059669',why:'Law only, prestigious judiciary, annual WB',states:['West Bengal']},
+{n:'State Judicial Services (All States)',s:'State Judicial',lv:'State',cat:'Judiciary',fr:'Annual',sal:'Rs 77,840–2,08,700',tm:'2–3 yrs',df:4,subs:['Law all subjects','Civil Procedure','Criminal Procedure','Evidence Act'],edu:['LLB / BA LLB (Law)'],comp:'High',cand:'20,000–1 lakh',col:'#059669',why:'Prestigious judiciary, all states',states:'ALL'},
+{n:'APO (Assistant Public Prosecutor) WB',s:'APO WB',lv:'State',cat:'Judiciary',fr:'Irregular',sal:'Rs 39,000–1,05,000',tm:'2 yrs',df:3,subs:['Criminal law','Evidence Act','GK'],edu:['LLB / BA LLB (Law)'],comp:'Low',cand:'20,000–50,000',col:'#7c3aed',why:'WB prosecution, law degree only, low competition',states:['West Bengal']},
+{n:'IBPS SO Law Officer',s:'IBPS Law SO',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 36,000–63,840',tm:'1 yr',df:3,subs:['Banking law','Corporate law','Evidence','GK'],edu:['LLB / BA LLB (Law)'],comp:'Low',cand:'1–2 lakh',col:'#059669',why:'Bank law officer, annual, low competition',states:'ALL'},
+{n:'RBI Grade B Officer',s:'RBI Grade B',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 85,000–1,10,000',tm:'1–2 yrs',df:5,subs:['Economics','Finance','GK','English','Maths'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Extreme',cand:'2–3 lakh',col:'#059669',why:'Most prestigious bank job, very high salary',states:'ALL'},
+{n:'CA / CMA in Govt & PSU',s:'CA in Govt/PSU',lv:'PSU',cat:'Finance',fr:'Annual',sal:'Rs 60,000–2,00,000',tm:'1–2 yrs',df:5,subs:['Accounts','Finance','Audit','Taxation'],edu:['CA / CMA / CS (Professional)'],comp:'Low',cand:'10,000–30,000',col:'#059669',why:'CA qualified, PSUs recruit directly, very high salary',states:'ALL'},
+{n:'NABARD Grade A (Assistant Manager)',s:'NABARD Grade A',lv:'Banking',cat:'Finance',fr:'Annual',sal:'Rs 70,000–80,000',tm:'1–2 yrs',df:4,subs:['Agriculture','Economics','English','Reasoning','GK'],edu:['Post-graduation — MA/MSc/MCom/MBA'],comp:'High',cand:'1–2 lakh',col:'#059669',why:'Agriculture/Economics PG, top tier bank',states:'ALL'},
+{n:'UPSC CMS (Combined Medical Services)',s:'UPSC CMS',lv:'Central',cat:'Medical',fr:'Annual',sal:'Rs 56,100–1,44,300',tm:'2 yrs',df:4,subs:['Medicine','Surgery','Pathology','Pharmacology'],edu:['MBBS / BDS / BAMS / BHMS'],comp:'Moderate',cand:'50,000–1 lakh',col:'#1d4ed8',why:'MBBS required, central govt doctor',states:'ALL'},
+{n:'GDMO (General Duty Medical Officer) WB',s:'GDMO WB',lv:'State',cat:'Medical',fr:'Annual',sal:'Rs 56,100–1,44,300',tm:'1 yr',df:3,subs:['Medical subjects','GK'],edu:['MBBS / BDS / BAMS / BHMS'],comp:'Low',cand:'10,000–30,000',col:'#7c3aed',why:'WB health dept, MBBS only, good salary',states:['West Bengal']},
+{n:'AIIMS / NHM Nursing Officer',s:'AIIMS Nursing',lv:'Central',cat:'Medical',fr:'Annual',sal:'Rs 44,900–1,42,400',tm:'1–2 yrs',df:3,subs:['Nursing science','Biology','GK'],edu:['BPharm / Nursing / Paramedical'],comp:'Moderate',cand:'2–4 lakh',col:'#0891b2',why:'Nursing qualification, central hospitals',states:'ALL'},
+{n:'Pharmacist (ESIC / Railway / State Health)',s:'Pharmacist Govt',lv:'Central',cat:'Medical',fr:'Annual',sal:'Rs 29,200–92,300',tm:'1 yr',df:2,subs:['Pharmacy subject','Biology','GK'],edu:['BPharm / Nursing / Paramedical'],comp:'Low',cand:'1–3 lakh',col:'#0891b2',why:'Pharmacy degree, multiple depts, annual',states:'ALL'},
+{n:'UGC NET (Assistant Professor / JRF)',s:'UGC NET',lv:'Central',cat:'Teaching',fr:'Twice/yr',sal:'Rs 57,700–1,82,400',tm:'2–3 yrs',df:4,subs:['Subject specialisation','Teaching Aptitude','Research'],edu:['Post-graduation — MA/MSc/MCom/MBA'],comp:'High',cand:'10–12 lakh',col:'#d97706',why:'College lecturer, twice yearly, all subjects',states:'ALL'},
+{n:'CSIR NET (Life / Chem / Physics / Maths)',s:'CSIR NET',lv:'Central',cat:'Teaching',fr:'Twice/yr',sal:'Rs 31,000 JRF + lecturer salary',tm:'1–2 yrs',df:4,subs:['Science specialisation','Research methodology'],edu:['Post-graduation — MA/MSc/MCom/MBA'],comp:'High',cand:'2–3 lakh',col:'#d97706',why:'Science PG, JRF fellowship + college teaching',states:'ALL'},
+{n:'WBPSC Assistant Professor',s:'WBPSC Asst Prof',lv:'State',cat:'Teaching',fr:'Annual',sal:'Rs 57,700–1,82,400',tm:'2 yrs',df:4,subs:['Subject specialisation','GK'],edu:['Post-graduation — MA/MSc/MCom/MBA'],comp:'Low',cand:'20,000–50,000',col:'#7c3aed',why:'WB govt college, lower competition than UGC NET',states:['West Bengal']},
+{n:'ICAR JRF / SRF (Agricultural Research)',s:'ICAR JRF',lv:'Central',cat:'Technical',fr:'Annual',sal:'Rs 31,000–35,000 fellowship',tm:'1 yr',df:3,subs:['Agriculture / Fisheries / Veterinary subject'],edu:['Post-graduation — MA/MSc/MCom/MBA'],comp:'Low',cand:'50,000–1 lakh',col:'#0891b2',why:'Biology/Agriculture PG, research fellowship',states:'ALL'},
+{n:'IFS / State Forest Service',s:'IFS/SFS',lv:'Central',cat:'Admin',fr:'Annual',sal:'Rs 56,100–2,50,000',tm:'3–4 yrs',df:4,subs:['Agriculture/Forestry','Biology','GK','English'],edu:['Graduation — BA/BSc/BCom/BCA/BBA'],comp:'Moderate',cand:'1–2 lakh',col:'#1d4ed8',why:'Forest officer, any science grad, alongside UPSC CSE',states:'ALL'},
+];
+
+let ans={}, cq=0, selStrat=[];
+
+function scoreExam(e){
+  let sc=0,why=[],overlap=[],tag='Match';
+  const a=ans;
+  const ur=EDU_RANK[a.edu]||0;
+  const rr=Math.max(...e.edu.map(x=>EDU_RANK[x]||0));
+  if(ur<rr)return{score:0,why:[],overlap:[],tag:'Match'};
+  sc+=30;why.push('Eligible');
+  const us=a.state||'';
+  if(e.states==='ALL'){sc+=5;}
+  else if(Array.isArray(e.states)&&e.states.includes(us)){sc+=15;why.push('Home state');}
+  else if(Array.isArray(e.states)&&!e.states.includes(us))return{score:0,why:[],overlap:[],tag:'Match'};
+  if(a.location&&a.location.includes('home state')&&e.lv==='State')sc+=10;
+  if(a.location&&a.location.includes('flexible')&&e.states==='ALL')sc+=8;
+  const sm={'General Knowledge / Current Affairs':'GK','Maths / Quantitative Aptitude':'Maths','English':'English','Hindi':'Hindi','Bengali / regional language':'Bengali','Biology / Life Science':'Biology','History / Polity / Civics':'History','Geography / Environment':'Geography','Computer / IT':'Computer','Accounts / Economics / Finance':'Accounts','Physics / Chemistry':'Physics','Agriculture / Horticulture':'Agriculture','Law / Constitution / Legal':'Law','Engineering subjects':'Engineering','Medical / Clinical subjects':'Medicine','Education / Pedagogy / Child Development':'Child Development'};
+  if(a.subjects){
+    const us2=Array.isArray(a.subjects)?a.subjects.map(s=>sm[s]||s):[];
+    overlap=e.subs.filter(s=>us2.some(u=>s.toLowerCase().includes(u.toLowerCase())||u.toLowerCase().includes(s.split(' ')[0].toLowerCase())));
+    if(overlap.length>=2){sc+=20;why.push('Subject fit');}
+    else if(overlap.length===1)sc+=8;
+  }
+  const wm={'Field / outdoor inspection & enforcement':['Inspector','Uniform'],'Office / administrative / desk':['Clerical','Admin','Finance'],'Teaching / training / mentoring':['Teaching'],'Technical / lab / research / scientific':['Technical','Engineering'],'Uniform service / law enforcement':['Uniform'],'Financial / accounts / audit / tax':['Finance','Judiciary'],'Medical / clinical / patient care':['Medical'],'Engineering / construction / infrastructure':['Engineering'],'IT / computer / data / software':['Technical','Engineering'],'Management / policy / strategy':['Admin']};
+  if(a.work){
+    const wc=(Array.isArray(a.work)?a.work:[]).flatMap(w=>wm[w]||[]);
+    if(wc.includes(e.cat)){sc+=10;why.push('Work type');}
+  }
+  const lm={'Central govt admin (UPSC, SSC, MHA)':['Central'],'State govt — my home state PSC':['State'],'Banking — public sector banks (IBPS, SBI)':['Banking'],'Banking — RBI / NABARD / top tier':['Banking'],'Railways (RRB)':['Railways'],'Defence — Army / Navy / Airforce officer':['Defence'],'Defence — Constable / soldier level':['Defence'],'Central Armed Police (CRPF, BSF, CISF, ITBP)':['Central'],'Teaching — school level (TET, KVS, NVS)':['State','Central'],'Teaching — college / university (UGC, NET)':['Central','State'],'PSU — engineering (ONGC, BHEL, ISRO, DRDO)':['PSU'],'PSU — non-engineering (Coal India, FCI)':['PSU','Central'],'Police — state':['State'],'Judiciary / Law':['State','Central'],'Medical / Health services':['Central','State'],'Agriculture / Rural development':['Central','State','Banking'],'Insurance (LIC, NIA, UIIC)':['Banking']};
+  if(a.targetlevel){
+    const wl=(Array.isArray(a.targetlevel)?a.targetlevel:[]).flatMap(l=>lm[l]||[]);
+    if(wl.includes(e.lv)){sc+=12;why.push('Job level');}
+  }
+  const dm={'Absolute beginner — just starting':1,'Moderate — some preparation':2,'Dedicated aspirant — serious study':3,'I want the easiest possible exam':1,'Extremely competitive — topper level':5};
+  const ud=dm[a.difficulty]||2;
+  if(Math.abs(ud-e.df)<=1){sc+=8;why.push('Difficulty fits');}
+  if(ur>rr&&e.df<=2)tag='Safety';
+  else if(e.df>=4||(e.df===3&&ud>=3))tag='Target';
+  return{score:Math.min(Math.round(sc),100),why,overlap,tag};
+}
+
+function renderQ(){
+  const q=Qs[cq];
+  document.getElementById('pb').style.width=((cq+1)/Qs.length*100)+'%';
+  document.getElementById('sc').textContent='Step '+(cq+1)+' of '+Qs.length;
+  const isM=q.type==='multi';
+  const prev=ans[q.id]||(isM?[]:null);
+  const cols=q.opts.length<=8&&!isM?'c2':'';
+  const cls=q.cls||'';
+  document.getElementById('qc').innerHTML='<div class="qcard"><div class="ql">'+(isM?'Select all that apply':'Choose one')+'</div><div class="qt">'+q.text+'</div><div class="og '+cols+'">'+
+    q.opts.map(o=>'<button class="op '+cls+(Array.isArray(prev)&&prev.includes(o)?' s ms':(prev===o?' s':''))+'" onclick="sel(this,&apos;'+q.id+'&apos;,&apos;'+o.replace(/&/g,'&amp;').replace(/'/g,'&#39;').replace(/"/g,'&quot;')+'&apos;,'+isM+')">'+o+'</button>').join('')+
+    '</div><div class="nr">'+(cq>0?'<button class="btn bg" onclick="prevQ()">← Back</button>':'')+
+    '<button class="btn bp" onclick="nextQ()">'+(cq===Qs.length-1?'See My Results →':'Next →')+'</button></div></div>';
+}
+
+function sel(el,qid,val,isM){
+  if(!isM){document.querySelectorAll('.op').forEach(b=>b.classList.remove('s','ms'));el.classList.add('s');ans[qid]=val;}
+  else{el.classList.toggle('s');el.classList.toggle('ms');if(!Array.isArray(ans[qid]))ans[qid]=[];if(el.classList.contains('s'))ans[qid].push(val);else ans[qid]=ans[qid].filter(v=>v!==val);}
+}
+function nextQ(){if(cq<Qs.length-1){cq++;renderQ();}else showResults();}
+function prevQ(){if(cq>0){cq--;renderQ();}}
+
+function showResults(){
+  document.getElementById('qw').style.display='none';
+  const scored=EXAMS.map(e=>{const r=scoreExam(e);return{...e,...r};}).filter(e=>e.score>0).sort((a,b)=>b.score-a.score);
+  selStrat=scored.slice(0,5).map(e=>e.s);
+  window._sc=scored;
+  renderResults(scored,'All');
+}
+
+const CC={'Very Low':'#15803d','Low':'#0369a1','Moderate':'#d97706','High':'#b91c1c','Extreme':'#7c3aed'};
+const CB={'Very Low':10,'Low':25,'Moderate':50,'High':75,'Extreme':95};
+
+function renderResults(scored,filter){
+  const filtered=filter==='All'?scored:scored.filter(e=>e.lv===filter||e.cat===filter);
+  document.getElementById('rw').style.display='block';
+  document.getElementById('rw').innerHTML=
+    '<div class="rh"><h2>Your Exam Match Results</h2><p>'+scored.length+' exams matched · '+(ans.state||'All India')+' · Based on your profile</p></div>'+
+    '<div class="ss">'+
+      '<div class="sc2"><div class="sn" style="color:#b91c1c">'+scored.filter(e=>e.tag==='Target').length+'</div><div class="sl">Target Exams</div></div>'+
+      '<div class="sc2"><div class="sn" style="color:#15803d">'+scored.filter(e=>e.tag==='Safety').length+'</div><div class="sl">Safety Exams</div></div>'+
+      '<div class="sc2"><div class="sn" style="color:#b45309">'+Math.round(scored[0]?.score||0)+'%</div><div class="sl">Top Match</div></div>'+
+      '<div class="sc2"><div class="sn" style="color:#0369a1">'+scored.length+'</div><div class="sl">Total Eligible</div></div>'+
+    '</div>'+
+    '<div class="note-box">💡 <b>Safety</b> = overqualified — easy wins, apply now. <b>Target</b> = high-growth dream posts. <b>Match</b> = good fit for current level.</div>'+
+    '<div class="tab-bar">'+['All','State','Central','Banking','Railways','Defence','Teaching','PSU','Inspector','Medical','Clerical','Engineering','Finance','Judiciary','Uniform','Admin'].map(f=>'<button class="tab '+(f===filter?'active':'')+'" onclick="filt(&apos;'+f+'&apos;,this)">'+f+'</button>').join('')+'</div>'+
+    '<div id="cards">'+filtered.slice(0,25).map((e,i)=>card(e,i)).join('')+'</div>'+
+    '<div style="text-align:center;margin:14px 0 6px;font-size:12px;color:#7a6e5a;font-weight:600">Select exams below to see preparation strategy & syllabus overlap</div>'+
+    stratSel(scored)+
+    '<div class="rb"><button onclick="location.reload()">↺ Start New Search</button></div>';
+}
+
+function filt(f,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  if(el)el.classList.add('active');
+  const filtered=f==='All'?window._sc:window._sc.filter(e=>e.lv===f||e.cat===f);
+  document.getElementById('cards').innerHTML=filtered.slice(0,25).map((e,i)=>card(e,i)).join('');
+}
+
+function card(e,i){
+  const cc=e.tag==='Safety'?'safety':e.tag==='Target'?'target':'';
+  const sc2=e.score>=70?'#15803d':e.score>=50?'#d97706':'#7a6e5a';
+  const tc='tag-'+e.tag.toLowerCase();
+  const barPct=CB[e.comp]||50;
+  const barCol=CC[e.comp]||'#d97706';
+  return '<div class="mc '+cc+'"><div class="mh" onclick="tog(&apos;mc'+i+'&apos;)">'+
+    '<div class="mrk" style="background:'+e.col+'18;color:'+e.col+'">'+( i+1)+'</div>'+
+    '<div class="mi"><div class="mn">'+e.n+' <span class="etag '+tc+'">'+e.tag+'</span></div><div class="ms2">'+e.lv+' · '+e.cat+' · '+e.fr+'</div></div>'+
+    '<div><div class="msv" style="color:'+sc2+'">'+e.score+'%</div><div class="msl">match</div></div>'+
+    '</div><div class="mb" id="mc'+i+'">'+
+    '<div class="dg">'+
+      '<div class="dc"><div class="dl">Salary</div><div class="dv">'+e.sal+'</div></div>'+
+      '<div class="dc"><div class="dl">Time to Job</div><div class="dv">'+e.tm+'</div></div>'+
+      '<div class="dc comp-cell"><div class="dl">Competition</div><div class="dv" style="color:'+barCol+'">'+e.comp+'</div></div>'+
+      '<div class="dc comp-cell"><div class="dl">Approx Candidates</div><div class="dv" style="color:'+barCol+'">'+e.cand+'</div></div>'+
+      '<div class="dc"><div class="dl">Frequency</div><div class="dv">'+e.fr+'</div></div>'+
+      '<div class="dc"><div class="dl">Level</div><div class="dv">'+e.lv+'</div></div>'+
+    '</div>'+
+    '<div class="cand-bar"><div class="cand-label">Competition intensity</div>'+
+    '<div class="cand-track"><div class="cand-fill" style="width:'+barPct+'%;background:'+barCol+'"></div></div></div>'+
+    '<div class="sr">'+e.subs.map(s=>'<span class="st '+(e.overlap&&e.overlap.some(o=>s.toLowerCase().includes(o.split(' ')[0].toLowerCase())||o.toLowerCase().includes(s.split(' ')[0].toLowerCase()))?'m':'')+'" >'+s+'</span>').join('')+'</div>'+
+    '<div class="wnote">Why matched: '+e.why.join(' · ')+'</div>'+
+    '<div class="expert-note">⚠️ <b>Always consult official notifications & experts</b> for updated syllabus, eligibility, vacancies & exam dates. This tool is for guidance only.</div>'+
+    '</div></div>';
+}
+
+function tog(id){
+  const el=document.getElementById(id);
+  const o=el.classList.contains('open');
+  document.querySelectorAll('.mb').forEach(b=>b.classList.remove('open'));
+  if(!o)el.classList.add('open');
+}
+
+function stratSel(scored){
+  const top=scored.slice(0,10);
+  return '<div class="strat-card" style="margin-top:16px"><div class="strat-title">Build Your Strategy — Select up to 5 exams</div>'+
+    '<div style="font-size:11px;color:#7a6e5a;margin-bottom:10px">Check exams you plan to attempt — we will show syllabus overlaps & a preparation roadmap</div>'+
+    top.map(e=>'<div class="sel-exam-row"><div class="sel-check '+(selStrat.includes(e.s)?'checked':'')+'" onclick="togStrat(&apos;'+e.s.replace(/'/g,'&#39;')+'&apos;,this)">'+(selStrat.includes(e.s)?'✓':'')+'</div>'+ 
+      '<span style="flex:1;font-weight:500">'+e.n+'</span>'+
+      '<span class="etag tag-'+e.tag.toLowerCase()+'">'+e.tag+'</span></div>').join('')+
+    '<button class="btn bp" style="margin-top:12px;max-width:260px" onclick="showStrat()">Show Strategy & Overlap</button></div>';
+}
+
+function togStrat(s,el){
+  if(selStrat.includes(s)){selStrat=selStrat.filter(x=>x!==s);el.classList.remove('checked');el.textContent='';}
+  else{if(selStrat.length>=5){alert('Select max 5 exams');return;}selStrat.push(s);el.classList.add('checked');el.textContent='✓';}
+}
+
+function showStrat(){
+  if(!selStrat.length){alert('Please select at least 1 exam');return;}
+  const sel=EXAMS.filter(e=>selStrat.includes(e.s));
+  const sc={};
+  sel.forEach(e=>e.subs.forEach(s=>{sc[s]=(sc[s]||0)+1;}));
+  const over=Object.entries(sc).filter(([s,c])=>c>=2).sort((a,b)=>b[1]-a[1]);
+  const uniq=Object.entries(sc).filter(([s,c])=>c===1);
+  const phases=[
+    {t:'Month 1–2: Foundation (covers all your selected exams)',d:'Focus on common subjects: '+(over.slice(0,4).map(([s])=>s).join(', ')||'GK, Maths, Reasoning, English')+'. Preparing these once covers multiple exams simultaneously.'},
+    {t:'Month 3–4: Exam-specific depth',d:'Study unique topics: '+(uniq.slice(0,4).map(([s])=>s).join(', ')||'subject-specific topics')+'. Give 1–2 days per week per exam for unique subjects.'},
+    {t:'Month 5–6: Mock tests & previous papers',d:'Attempt previous year papers for each selected exam. Target 65%+ on mocks before appearing. Saturday = full mock. Sunday = analysis & weak topic revision.'},
+    {t:'Ongoing: Track notifications',d:'Check official websites every 1st and 15th of each month. Notifications come 60–90 days before exam. Keep all documents ready (degree certificates, photos, ID proofs).'},
+  ];
+  const html='<div id="strat-sec" style="margin-top:18px"><div class="strat-card">'+
+    '<div class="strat-title">Your Strategy — '+sel.map(e=>e.s).join(', ')+'</div>'+
+    '<div style="font-size:11px;font-weight:700;color:#7a6e5a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Syllabus Overlap</div>'+
+    '<div class="overlap-grid">'+
+      '<div class="overlap-cell"><h4>Common Topics (prepare once — covers multiple exams)</h4><p>'+(over.length?over.map(([s,c])=>s+' <b>('+c+' exams)</b>').join(', '):'Select more exams to see overlaps')+'</p></div>'+
+      '<div class="overlap-cell" style="background:#fee2e2;border-color:#fca5a5"><h4>Exam-Specific Topics (separate prep needed)</h4><p>'+(uniq.length?uniq.map(([s])=>s).join(', '):'All topics overlap!')+'</p></div>'+
+    '</div>'+
+    '<div style="font-size:11px;font-weight:700;color:#7a6e5a;text-transform:uppercase;letter-spacing:.05em;margin:12px 0 8px">Preparation Roadmap</div>'+
+    phases.map((p,i)=>'<div class="phase-row"><div class="phase-num">'+(i+1)+'</div><div class="phase-content"><h4>'+p.t+'</h4><p>'+p.d+'</p></div></div>').join('')+
+    '<div style="font-size:11px;font-weight:700;color:#7a6e5a;text-transform:uppercase;letter-spacing:.05em;margin:12px 0 8px">Quick Comparison</div>'+
+    sel.map(e=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e8dfc8;font-size:12px"><span style="font-weight:600;flex:1">'+e.n+'</span><span style="color:#7a6e5a;margin:0 8px">'+e.fr+'</span><span style="color:#15803d;font-weight:700">'+e.sal.split('–')[0]+'</span></div>').join('')+
+    '<div class="expert-note" style="margin-top:12px">⚠️ <b>Important:</b> This strategy is for general guidance only. Always consult official notifications from psc.wb.gov.in, ssc.nic.in, ibps.in, upsc.gov.in and other official boards for the most accurate and up-to-date syllabus, eligibility criteria, exam dates and vacancy information. Consider consulting a qualified coaching expert for personalised preparation advice.</div>'+
+    '</div></div>';
+  const ex=document.getElementById('strat-sec');
+  if(ex)ex.remove();
+  document.querySelector('.rb').insertAdjacentHTML('beforebegin',html);
+  document.getElementById('strat-sec').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+renderQ();
+</script>
+</body>
+</html>
